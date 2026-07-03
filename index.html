@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prawira P — CEO Eterva Wisata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1b2a4a;
+    --navy-deep:#101b32;
+    --gold:#eeab54;
+    --gold-soft:#f6cf9c;
+    --white:#ffffff;
+    --cream:#f7f4ee;
+    --charcoal:#262a2a;
+    --line: rgba(238,171,84,0.35);
+    --maxw: 920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--charcoal);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:linear-gradient(180deg,var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--white);
+    padding:5.5rem 1.5rem 0;
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding-bottom:2.5rem;
+  }
+  .eyebrow{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.15rem;
+    letter-spacing:.04em;
+    color:var(--gold-soft);
+    margin:0 0 1rem;
+  }
+  .hero h1{
+    font-family:'Playfair Display',serif;
+    font-weight:800;
+    font-size:clamp(2.6rem, 8vw, 5rem);
+    line-height:1.02;
+    margin:0 0 .6rem;
+    letter-spacing:-0.01em;
+  }
+  .hero .role{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:clamp(.95rem,2.2vw,1.15rem);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 1.6rem;
+  }
+  .hero .tagline{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(1.1rem,2.6vw,1.4rem);
+    color:rgba(255,255,255,.82);
+    max-width:36ch;
+    margin:0 auto;
+    line-height:1.5;
+  }
+  .skyline{
+    display:block;
+    width:100%;
+    height:auto;
+    margin-top:2.8rem;
+  }
+  .skyline path{ fill:none; stroke:var(--gold); stroke-width:1.4; opacity:.55; }
+  .skyline .fill{ fill:var(--navy-deep); stroke:none; opacity:1; }
+
+  /* ===== ROUTE / WAYPOINTS ===== */
+  .route{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 1.5rem 5rem;
+    position:relative;
+  }
+  .route::before{
+    content:"";
+    position:absolute;
+    top:0; bottom:0;
+    left:26px;
+    width:0;
+    border-left:2px dashed var(--line);
+  }
+  @media(min-width:680px){
+    .route::before{ left:38px; }
+  }
+
+  .waypoint{
+    position:relative;
+    padding:3.2rem 0 0 62px;
+  }
+  @media(min-width:680px){
+    .waypoint{ padding-left:86px; }
+  }
+  .waypoint:first-child{ padding-top:3.8rem; }
+
+  .pin{
+    position:absolute;
+    left:0; top:3.6rem;
+    width:52px; height:52px;
+    border-radius:50%;
+    background:var(--white);
+    border:2px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  @media(min-width:680px){ .pin{ width:64px; height:64px; } }
+  .waypoint:first-child .pin{ top:4.4rem; }
+  .pin svg{ width:22px; height:22px; stroke:var(--navy); }
+
+  .tag{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    background:var(--navy);
+    display:inline-block;
+    padding:.35rem .7rem;
+    border-radius:3px;
+    margin-bottom:.9rem;
+  }
+
+  .waypoint h2{
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    font-size:clamp(1.5rem,3.4vw,2.1rem);
+    color:var(--navy);
+    margin:0 0 .9rem;
+  }
+  .waypoint p{
+    font-size:1.02rem;
+    line-height:1.75;
+    color:#3c4149;
+    max-width:60ch;
+    margin:0 0 .9rem;
+  }
+
+  .focus-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1rem;
+    margin-top:1.3rem;
+  }
+  @media(min-width:560px){
+    .focus-grid{ grid-template-columns:1fr 1fr 1fr; }
+  }
+  .focus-card{
+    background:var(--white);
+    border:1px solid #e7e2d8;
+    border-left:3px solid var(--gold);
+    padding:1.1rem 1.2rem;
+    border-radius:4px;
+  }
+  .focus-card .num{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--gold);
+    font-size:.95rem;
+    display:block;
+    margin-bottom:.3rem;
+  }
+  .focus-card h3{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:1.02rem;
+    color:var(--navy);
+    margin:0 0 .4rem;
+  }
+  .focus-card p{
+    font-size:.9rem;
+    margin:0;
+    color:#565b62;
+    line-height:1.55;
+  }
+
+  .stats{
+    display:flex;
+    gap:2.2rem;
+    flex-wrap:wrap;
+    margin-top:1.6rem;
+  }
+  .stat b{
+    font-family:'Playfair Display',serif;
+    font-size:1.9rem;
+    color:var(--navy);
+    display:block;
+    line-height:1;
+  }
+  .stat span{
+    font-size:.78rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:#787f88;
+  }
+
+  /* ===== CONTACT / TITIK TEMU ===== */
+  .contact-card{
+    background:var(--navy);
+    color:var(--white);
+    border-radius:8px;
+    padding:2rem 1.6rem;
+    max-width:560px;
+  }
+  .contact-card p{ color:rgba(255,255,255,.75); }
+  .contact-list{
+    list-style:none;
+    margin:1.2rem 0 0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:.7rem;
+  }
+  .contact-list a{
+    display:flex;
+    align-items:center;
+    gap:.7rem;
+    text-decoration:none;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(238,171,84,.4);
+    border-radius:6px;
+    padding:.8rem 1rem;
+    font-weight:600;
+    font-size:.95rem;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .contact-list a:hover, .contact-list a:focus-visible{
+    background:rgba(238,171,84,.15);
+    transform:translateX(3px);
+  }
+  .contact-list a:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .contact-list svg{ width:18px; height:18px; stroke:var(--gold); flex-shrink:0; }
+  .contact-list .label{ color:rgba(255,255,255,.55); font-weight:400; font-size:.82rem; margin-left:auto; }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--navy-deep);
+    color:rgba(255,255,255,.6);
+    text-align:center;
+    padding:2.4rem 1.5rem;
+    font-size:.85rem;
+  }
+  footer .brand{
+    font-family:'Playfair Display',serif;
+    color:var(--gold-soft);
+    font-size:1.1rem;
+    margin-bottom:.4rem;
+  }
+
+  /* reveal animation */
+  .waypoint{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .waypoint.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .waypoint{ opacity:1; transform:none; transition:none; }
+    .contact-list a{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Eterva Wisata</p>
+    <h1>Prawira P</h1>
+    <p class="role">Chief Executive Officer</p>
+    <p class="tagline">Satu perjalanan, sejuta kenangan — dibangun dari kepercayaan, di setiap kilometer.</p>
+  </div>
+  <svg class="skyline" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
+    <path class="fill" d="M0,140 L0,95 L60,95 L60,60 L90,60 L90,95 L150,95 L150,40 L165,25 L180,40 L180,95 L260,95 L260,70 L280,70 L280,95 L400,95 L430,45 L455,80 L475,55 L500,95 L620,95 L620,65 L640,65 L640,95 L760,95 L780,50 L800,95 L1000,95 L1000,140 Z"/>
+    <path d="M0,95 L60,95 L60,60 L90,60 L90,95 L150,95 L150,40 L165,25 L180,40 L180,95 L260,95 L260,70 L280,70 L280,95 L400,95 L430,45 L455,80 L475,55 L500,95 L620,95 L620,65 L640,65 L640,95 L760,95 L780,50 L800,95 L1000,95"/>
+  </svg>
+</section>
+
+<div class="route">
+
+  <div class="waypoint" id="wp1">
+    <div class="pin" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2a8 8 0 0 1 8 8c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 0 1 8-8z"></path></svg>
+    </div>
+    <span class="tag">Awal Perjalanan</span>
+    <h2>Membangun Eterva Wisata dari nol</h2>
+    <p>Prawira P memulai Eterva Wisata dari satu unit kendaraan dan satu pengemudi yang merangkap sebagai tour guide di Yogyakarta. Berbekal keyakinan bahwa wisatawan pantas mendapat harga yang jujur dan pengalaman yang tulus, Prawira memimpin pertumbuhan Eterva Wisata menjadi layanan sewa mobil dengan driver dan paket tour tepercaya, kini melayani 500+ pelanggan dengan armada lengkap dan operasional 24 jam.</p>
+    <div class="stats">
+      <div class="stat"><b>500+</b><span>Pelanggan Terlayani</span></div>
+      <div class="stat"><b>24 Jam</b><span>Operasional</span></div>
+      <div class="stat"><b>12+</b><span>Unit Armada</span></div>
+    </div>
+  </div>
+
+  <div class="waypoint" id="wp2">
+    <div class="pin" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"></path></svg>
+    </div>
+    <span class="tag">Arah &amp; Fokus</span>
+    <h2>Yang dipimpin, hari demi hari</h2>
+    <p>Sebagai CEO, Prawira memegang arah bisnis secara menyeluruh — dari kualitas layanan di jalan hingga citra merek yang dilihat pelanggan.</p>
+    <div class="focus-grid">
+      <div class="focus-card">
+        <span class="num">i.</span>
+        <h3>Kepercayaan Pelanggan</h3>
+        <p>Menjaga prinsip tanpa biaya tersembunyi dan unit yang selalu terawat, di setiap perjalanan.</p>
+      </div>
+      <div class="focus-card">
+        <span class="num">ii.</span>
+        <h3>Pertumbuhan Armada</h3>
+        <p>Memperluas jangkauan layanan dari city car hingga VIP dan minibus di dalam dan luar Jogja.</p>
+      </div>
+      <div class="focus-card">
+        <span class="num">iii.</span>
+        <h3>Standar Layanan</h3>
+        <p>Membangun tim dan proses operasional yang konsisten, profesional, dan hangat.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="waypoint" id="wp3">
+    <div class="pin" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"></path><circle cx="12" cy="12" r="9"></circle></svg>
+    </div>
+    <span class="tag">Titik Temu</span>
+    <h2>Terhubung dengan Prawira</h2>
+    <div class="contact-card">
+      <p>Untuk kolaborasi, kemitraan, atau diskusi seputar Eterva Wisata — silakan hubungi langsung.</p>
+      <ul class="contact-list">
+        <li>
+          <a href="https://wa.me/6285756846587" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-4.95A9 9 0 1 1 8.95 19.35L3 21z"></path></svg>
+            +62 857-5684-6587
+            <span class="label">WhatsApp</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://instagram.com/imagiminds" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>
+            @imagiminds
+            <span class="label">Media Sosial</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="brand">Eterva Wisata</div>
+  <p>Satu perjalanan, sejuta kenangan. Eterva Wisata hadir di setiap tujuan.</p>
+</footer>
+
+<script>
+  var els = document.querySelectorAll('.waypoint');
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, {threshold:0.15});
+    els.forEach(function(el){ obs.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+
+</body>
+</html>
